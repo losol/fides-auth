@@ -36,11 +36,11 @@
     "@eventuras/fides-auth": "workspace:*",
     "@eventuras/typescript-config": "workspace:*",
     "@eventuras/vite-config": "workspace:*",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.1",
     "react": "^19.3.1",
     "typescript": "^7.0.2",
     "vite": "^8.3.8",
-    "vitest": "^5.0.5"
+    "vitest": "^5.1.1"
   },
   "peerDependencies": {
     "@eventuras/fides-auth": "workspace:^",
