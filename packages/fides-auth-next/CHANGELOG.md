@@ -1,5 +1,28 @@
 # @eventuras/fides-auth-next
 
+## 1.0.0
+
+### Major Changes
+
+- 84d3b82: 1.0, on core's `createFidesAuth`. Users log in again once after the upgrade. The
+  [upgrade guide](https://github.com/losol/fides-auth/blob/main/packages/fides-auth/docs/migrating-to-1.0.md)
+  takes an app from 0.x, step by step, and maps every 0.x API to what replaces it.
+
+  - `createFidesAuth(config)` is the core instance bound to `cookies()`. Reads are cached per render,
+    and `refreshInProxy` refreshes a session in `proxy.ts` before the page renders.
+  - One entry. The subpaths, the cookie helpers, the core re-exports and `./store` are gone.
+  - No default rate limiter: pass `rateLimit`.
+  - `@eventuras/fides-auth` is a peer dependency. Needs Node 22 and Next 16.4.1: earlier 16 releases
+    have known vulnerabilities.
+
+### Minor Changes
+
+- Everything new on core's instance, such as `endUserSessions`, `handleBackChannelLogout`,
+  `updateSession` and DPoP. See
+  [core's changelog](https://github.com/losol/fides-auth/blob/main/packages/fides-auth/CHANGELOG.md).
+
+The entries for the 1.0.0 betas below have every change in detail.
+
 ## 1.0.0-beta.10
 
 ### Minor Changes

@@ -1,7 +1,8 @@
 # Upgrading to 1.0
 
 This guide takes an app from any 0.x to 1.0. Each table maps what the app uses
-today to what replaces it.
+today to what replaces it. With Next.js, start with
+[the steps](#step-by-step-with-nextjs) and look up the rest in the tables.
 
 ## Before you upgrade
 
@@ -13,6 +14,8 @@ today to what replaces it.
   ```
 
 - **Node 22.** All three packages need it.
+- **Next 16.4.1 or later**, for `fides-auth-next`. Earlier 16 releases have
+  known vulnerabilities, one of which lets a request pass `proxy.ts`.
 - **Users log in again once.** 1.0 doesn't read 0.x sessions, and deletes their
   cookies the next time it writes a session. With an active session at the
   provider, that is usually a redirect without a password. A login in progress
@@ -24,6 +27,111 @@ today to what replaces it.
   `unreadable_session`.
 - **Log queries and dashboards that filter on `sid`** filter on `correlationId`
   instead.
+
+## Step by step with Next.js
+
+1. **Install.** Core is now a dependency of the app. The old store and XState
+   go, if the app has them:
+
+   ```bash
+   pnpm add @eventuras/fides-auth @eventuras/fides-auth-next "next@^16.4.1"
+   pnpm add @eventuras/fides-auth-react # if the app uses the hooks
+   pnpm remove @eventuras/fides-auth-store @xstate/store
+   ```
+
+2. **Move the options to the instance.** `redirect_uri` is now `redirectUri`,
+   and what the handlers took per call goes here:
+
+   ```ts
+   // lib/auth.ts
+   import { createFidesAuth } from "@eventuras/fides-auth-next";
+
+   export const auth = createFidesAuth({
+     oauthConfig: {
+       issuer: process.env.OIDC_ISSUER!,
+       clientId: process.env.OIDC_CLIENT_ID!,
+       clientSecret: process.env.OIDC_CLIENT_SECRET!,
+       redirectUri: "https://app.example.com/api/auth/callback",
+       scope: "openid profile email offline_access",
+     },
+     secret: process.env.SESSION_SECRET!,
+     applicationUrl: "https://app.example.com",
+     postLogoutRedirectUri: "https://app.example.com/",
+     // The default is 12 hours. This keeps the 30 days of 0.x:
+     // sessionDurationSeconds: 30 * 24 * 60 * 60,
+   });
+   ```
+
+3. **Update the routes.** They take only the request. The session route is new,
+   and the browser store asks it. Keep the callback at the path the provider
+   has registered:
+
+   ```ts
+   // app/api/auth/login/route.ts
+   export const GET = (request: Request) => auth.handleOidcLogin(request);
+
+   // app/api/auth/callback/route.ts
+   export const GET = (request: Request) => auth.handleOidcCallback(request);
+
+   // app/api/auth/logout/route.ts
+   export const POST = (request: Request) => auth.handleOidcLogout(request);
+
+   // app/api/auth/session/route.ts
+   export const GET = (request: Request) => auth.handleSessionInfo(request);
+
+   // app/api/auth/heartbeat/route.ts, if the app uses the heartbeat
+   export const POST = (request: Request) => auth.handleHeartbeat(request);
+   ```
+
+4. **Refresh in the proxy.** `authorizedFetch` no longer refreshes on a 401, so
+   without this step API calls fail once the access token expires:
+
+   ```ts
+   // proxy.ts
+   import type { NextRequest } from "next/server";
+   import { auth } from "@/lib/auth";
+
+   export function proxy(request: NextRequest) {
+     return auth.refreshInProxy(request);
+   }
+
+   export const config = {
+     matcher: ["/((?!api/auth|_next/static|_next/image|favicon.ico).*)"],
+   };
+   ```
+
+5. **Rename the calls.** The session is no longer an argument, and the tokens
+   are no longer on it:
+
+   ```ts
+   // 0.x
+   const session = await auth.getCurrentSession();
+   const accessToken = session?.tokens?.accessToken;
+   await auth.authorizedFetch(session, "users/me", { allowedBase, refresh: false });
+
+   // 1.0
+   const session = await auth.readSession();
+   const accessToken = (await auth.getTokens())?.accessToken;
+   await auth.authorizedFetch("users/me", { allowedBase });
+   ```
+
+6. **Log out with a form.** A link to the logout route gets a 405:
+
+   ```tsx
+   <form method="post" action="/api/auth/logout">
+     <button>Log out</button>
+   </form>
+   ```
+
+7. **Handle a failed login.** It lands on `defaultRedirectPath` with
+   `?login=error&error=<code>`. A page or proxy that sends users to the login
+   must leave that URL alone, or it goes in circles.
+
+8. **Move the browser store** to `@eventuras/fides-auth/browser`, as
+   [Browser and React](#browser-and-react) shows.
+
+9. **Deploy every instance at once**, and check that login, logout, a page that
+   calls an API and a refresh work.
 
 ## Server
 

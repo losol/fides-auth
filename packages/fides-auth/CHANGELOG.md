@@ -1,5 +1,74 @@
 # @eventuras/fides-auth
 
+## 1.0.0
+
+### Major Changes
+
+- 84d3b82: 1.0. Users log in again once after the upgrade. The
+  [upgrade guide](https://github.com/losol/fides-auth/blob/main/packages/fides-auth/docs/migrating-to-1.0.md)
+  takes an app from 0.x, step by step, and maps every 0.x API to what replaces it.
+
+  - `createFidesAuth` from `/server` is the server side: the handlers, the session members and
+    `authorizedFetch` on one instance. The free `/server` functions are gone.
+  - One session cookie, `__Host-session`, or a handle with a `SessionStore`. `Session` carries no
+    tokens: use `getTokens` or `readSessionWithTokens`.
+  - A session ends `sessionDurationSeconds` after login, 12 hours by default. It replaces
+    `sessionDurationDays`, which was 30 days.
+  - A session belongs to one `issuer` and `clientId`. Changing either logs everyone out.
+  - Nothing refreshes unless asked: `refreshSession({ ifExpiresWithin })`. `authorizedFetch` never
+    refreshes, and its error says whether a refresh may help.
+  - A failed login or logout redirects with an error code instead of answering with text.
+    `onLoginError` and `onLogoutError` answer in another way.
+  - Logout and heartbeat answer only a same-origin `POST`, and `createFidesAuth` throws on
+    `clientAuth: 'none'`.
+  - `createOidcClient` on `/oidc` replaces the free protocol functions and the global settings. Each
+    part takes its own `logger`.
+  - `/browser` has the session store, the session monitor, the heartbeat and the activity tracker,
+    without XState. `checkAuth` keeps the user logged in when the check itself fails.
+  - Vipps: `getUserInfo` needs `{ expectedSubject }`, the ID token's `sub`.
+  - Six entries: the root, which has only types, `/oidc`, `/server`, `/browser`, `/session-events`
+    and `/providers/vipps`. The other 0.x entries are gone, `/utils` and `/rate-limit` among them.
+  - Needs Node 22.
+
+### Minor Changes
+
+- Ending sessions: `endUserSessions({ sub })` signs a user out everywhere, and
+  `handleBackChannelLogout` lets the provider do it (OpenID Connect Back-Channel Logout 1.0). Both
+  need a `sessionStore` with `findMatching`.
+- Logout and `clearSession` revoke the refresh token when the provider has a `revocation_endpoint`.
+- DPoP (RFC 9449): `dpop: true` binds a login's code and tokens to a key that never leaves the
+  server. `profile: 'fapi2'` enforces what the FAPI 2.0 Security Profile asks of a client. It is not
+  a certification.
+- A login sends a `nonce`, and the ID token must carry it. An unsigned ID token is refused.
+- `secret` takes a list, so it can be replaced without logging anyone out.
+- `updateSession` changes a session, `mapRefresh` changes what a refresh leaves, and
+  `createFidesAuth<AppData>(…)` types `session.data`.
+- `rolesClaim` can be a function of the claims, for nested roles such as Keycloak's.
+- `handleSessionInfo` tells the browser whether there is a session, whose, and when it ends.
+  `tokenStatus` says whether the access token still works.
+- `fetchCookieStore(request)` is a `CookieStore` for React Router, Hono, SvelteKit, Astro and other
+  frameworks built on Fetch.
+- `storeFields` puts plain fields next to a stored session. The docs have a PostgreSQL and a
+  MongoDB store, and [the session format](https://github.com/losol/fides-auth/blob/main/packages/fides-auth/docs/session-format.md):
+  every 1.x reads what any 1.x wrote.
+- `oidc.userInfo(accessToken, { expectedSubject })` gets the claims from the UserInfo endpoint.
+- `strictOriginCheck: true` refuses a logout or heartbeat without `Sec-Fetch-Site` and `Origin`.
+  `loginSuccessParam: false` leaves `?login=success` off the return path.
+- `allowInsecureRequests: true` allows an http issuer on a loopback address, for development and CI.
+
+### Patch Changes
+
+- `authorizedFetch` refuses a path with encoded `.` or `..` segments, which could reach outside
+  `allowedBase` behind a gateway that decodes it.
+- A `returnTo` that resolves to a path starting with `//` falls back to the default path.
+- Vipps `getUserInfo` follows no redirect, which could send the subscription key to another origin.
+- A refresh sends no `scope`. It failed with `invalid_scope` when the provider had granted less than
+  the app asked for.
+- A refresh updates the session's scopes, and its user when the provider sends a new ID token.
+- The browser heartbeat no longer posts in a loop when the access token lasts more than about 35 days.
+
+The entries for the 1.0.0 betas below have every change in detail.
+
 ## 1.0.0-beta.11
 
 ### Minor Changes
