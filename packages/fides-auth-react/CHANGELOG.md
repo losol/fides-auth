@@ -1,5 +1,91 @@
 # @eventuras/fides-auth-react
 
+## 1.0.0
+
+### Major Changes
+
+- 84d3b82: 1.0, on the store in core's `/browser`. The
+  [upgrade guide](https://github.com/losol/fides-auth/blob/main/packages/fides-auth/docs/migrating-to-1.0.md)
+  maps every 0.x API to what replaces it.
+  
+  - `createAuthStoreHooks(store)` gives `useAuthStore` and `useAuthActions`.
+    `useSessionMonitor(store, config)` and `useHeartbeat` run the monitor and the heartbeat.
+  - No XState, and no dependency on `@eventuras/fides-auth-store`, which ends at 0.x.
+  - `@eventuras/fides-auth` is a peer dependency. Needs Node 22.
+
+### Patch Changes
+
+- Updated dependencies [cbf8d92]
+- Updated dependencies [f510999]
+- Updated dependencies [8a172ba]
+- Updated dependencies [6cc8008]
+- Updated dependencies [b3d0f1e]
+- Updated dependencies [132080d]
+- Updated dependencies [acbcdef]
+- Updated dependencies [49f587f]
+- Updated dependencies [1b9c8f0]
+- Updated dependencies [6ffe912]
+- Updated dependencies [02fe7c7]
+- Updated dependencies [1aa5c85]
+- Updated dependencies [99c0422]
+- Updated dependencies [2487c72]
+- Updated dependencies [3ced1af]
+- Updated dependencies [124b84d]
+- Updated dependencies [1b9c8f0]
+- Updated dependencies [3081c1d]
+- Updated dependencies [790a3f7]
+- Updated dependencies [84d3b82]
+- Updated dependencies [9d1a151]
+- Updated dependencies [e82c781]
+- Updated dependencies [727ecec]
+- Updated dependencies [c15514e]
+- Updated dependencies [3d812ba]
+- Updated dependencies [b1721c1]
+- Updated dependencies [4601dc4]
+- Updated dependencies [aaec2de]
+- Updated dependencies [9fcdd4b]
+- Updated dependencies [936e20b]
+- Updated dependencies [83860bd]
+- Updated dependencies [9990390]
+- Updated dependencies [a67081d]
+- Updated dependencies [27ccacd]
+- Updated dependencies [93e7a6e]
+- Updated dependencies [5524142]
+- Updated dependencies [1113955]
+- Updated dependencies [bb88bc5]
+- Updated dependencies [58fdc40]
+- Updated dependencies [4445da7]
+- Updated dependencies [dd337be]
+- Updated dependencies [bdc86a2]
+- Updated dependencies [948e89a]
+- Updated dependencies [a5f8160]
+- Updated dependencies [127c85d]
+- Updated dependencies [8813d4a]
+- Updated dependencies [094b74d]
+- Updated dependencies [4c57abb]
+- Updated dependencies [09c5941]
+- Updated dependencies [b0ec765]
+- Updated dependencies [6630716]
+- Updated dependencies [2a14b0c]
+- Updated dependencies [038aa72]
+- Updated dependencies [99b7dca]
+- Updated dependencies [41c27cf]
+- Updated dependencies [e6ce4de]
+- Updated dependencies [44a1dec]
+- Updated dependencies [8110116]
+- Updated dependencies [993e12b]
+- Updated dependencies [dd7aac5]
+- Updated dependencies [1cd8a5f]
+- Updated dependencies [f510999]
+- Updated dependencies [8d6694e]
+- Updated dependencies [ad8b5c4]
+- Updated dependencies [327a3cc]
+- Updated dependencies [9d3b85b]
+- Updated dependencies [08548be]
+- Updated dependencies [a03ae17]
+- Updated dependencies [ebed293]
+  - @eventuras/fides-auth@1.0.0
+
 ## 1.0.0-beta.0
 
 ### Major Changes
