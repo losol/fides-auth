@@ -58,8 +58,8 @@ importers:
         specifier: ^22.20.7
         version: 22.20.7
       jose:
-        specifier: ^6.2.18
-        version: 6.2.18
+        specifier: ^6.2.19
+        version: 6.2.19
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
@@ -77,8 +77,8 @@ importers:
         specifier: ^22.20.7
         version: 22.20.7
       jose:
-        specifier: ^6.2.18
-        version: 6.2.18
+        specifier: ^6.2.19
+        version: 6.2.19
       oidc-provider:
         specifier: ^9.15.1
         version: 9.15.1
@@ -95,8 +95,8 @@ importers:
   packages/fides-auth:
     dependencies:
       jose:
-        specifier: ^6.2.18
-        version: 6.2.18
+        specifier: ^6.2.19
+        version: 6.2.19
       openid-client:
         specifier: ^6.9.1
         version: 6.9.1
@@ -1488,8 +1488,8 @@ packages:
   jju@1.4.0:
     resolution: {integrity: sha512-8wb9Yw966OSxApiCt0K3yNJL8pnNeIv+OEq2YMidz4FKP6nonSRoOXc80iXY4JaN2FC11B9qsNmDsm+ZOfMROA==}
 
-  jose@6.2.18:
-    resolution: {integrity: sha512-doV4thUwgkrycJH4yLeqwTGIIZphHl+pk7CPReuMIhYhncmgzdko85MaCG4YQFTxqMFr1/oEH32tZuKKovcDEg==}
+  jose@6.2.19:
+    resolution: {integrity: sha512-NnThKzdK4dJTUQOBoMB0bF3Xmw4EtbFTo4xzeLaoBwcuOdBVDQcKB3/86DUTWjVMXkZOdaqZVo2OU6DllhS+9Q==}
 
   jsdom@31.0.1:
     resolution: {integrity: sha512-CbhJL8ZQg3eKswxSZth4QO9tW0jPIhmR0vtSXQSbKSfWbwIT6hoRc17wdHIVTQ43KI0mdV5iTJr3281IDgVZ5g==}
@@ -3151,7 +3151,7 @@ snapshots:
 
   jju@1.4.0: {}
 
-  jose@6.2.18: {}
+  jose@6.2.19: {}
 
   jsdom@31.0.1(@noble/hashes@1.8.0):
     dependencies:
@@ -3356,7 +3356,7 @@ snapshots:
   oidc-provider@9.15.1:
     dependencies:
       debug: 4.4.3
-      jose: 6.2.18
+      jose: 6.2.19
       koa: 3.3.0
     transitivePeerDependencies:
       - supports-color
@@ -3367,7 +3367,7 @@ snapshots:
 
   openid-client@6.9.1:
     dependencies:
-      jose: 6.2.18
+      jose: 6.2.19
       oauth4webapi: 3.8.9
 
   package-manager-detector@1.9.0: {}
