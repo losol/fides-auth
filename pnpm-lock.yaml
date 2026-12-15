@@ -80,8 +80,8 @@ importers:
         specifier: ^6.2.18
         version: 6.2.18
       oidc-provider:
-        specifier: ^9.15.1
-        version: 9.15.1
+        specifier: ^9.16.0
+        version: 9.16.0
       selfsigned:
         specifier: ^5.5.0
         version: 5.5.0
@@ -1694,8 +1694,8 @@ packages:
     resolution: {integrity: sha512-5vvB5+W7ePv+p3uqxi+RcW1XAzLW0/hxt3/4X4Lc4qHudzOhmBiBwOY6DRob4WnanAEGvNcLjF+KNOufrUoEQw==}
     engines: {node: '>=12.20.0'}
 
-  oidc-provider@9.15.1:
-    resolution: {integrity: sha512-27bW0bbGdw+kC36uISUohDBgvQ0CjTbbZyyvP9JtLpSR22+YYjc5gqxG0RVWqK5tgVfodLO0nxtXTMhTIiLkdw==}
+  oidc-provider@9.16.0:
+    resolution: {integrity: sha512-sOQVamZ1ueAPcBmgzWPcF5vyWuCzqxK5OnAg/PxUZZJy6B6lk3J26ks0+9LcwDLA0K9n6iaYGVMO7hKGEEtoDQ==}
 
   on-finished@2.4.2:
     resolution: {integrity: sha512-ATWUv387i+nLD49EiDoOft5scf32Vsdz3ktrQJG9bi7jRFmaXTssvyvj1EmeKVVgvesbqUtvQQvaS2TpTukAZQ==}
@@ -3353,7 +3353,7 @@ snapshots:
 
   obug@3.0.0: {}
 
-  oidc-provider@9.15.1:
+  oidc-provider@9.16.0:
     dependencies:
       debug: 4.4.3
       jose: 6.2.18
