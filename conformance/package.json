@@ -14,7 +14,7 @@
   },
   "devDependencies": {
     "@eventuras/typescript-config": "workspace:*",
-    "@types/node": "^22.20.7",
+    "@types/node": "^22.20.8",
     "jose": "^6.2.18",
     "typescript": "^7.0.2"
   },
